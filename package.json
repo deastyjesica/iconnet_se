@@ -1,0 +1,21 @@
+{
+  "name": "iconnet_deasty_se",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha --no-timeouts --reporter mochawesome --reporter-options reportDir=C:/Users/deast/Work/deastyjesica/iconnet_deasty_se/report_result --overwrite=true"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "assert": "^2.1.0",
+    "chai": "^6.2.0",
+    "chromedriver": "^141.0.0",
+    "geckodriver": "^6.0.2",
+    "mocha": "^11.7.4",
+    "mochawesome": "^7.1.4",
+    "selenium-webdriver": "^4.36.0"
+  }
+}

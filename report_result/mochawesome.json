@@ -1,0 +1,213 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 0,
+    "pending": 0,
+    "failures": 4,
+    "start": "2025-10-06T00:12:29.265Z",
+    "end": "2025-10-06T00:13:54.788Z",
+    "duration": 85523,
+    "testsRegistered": 4,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "96102c6b-8965-4c22-89b0-20352a5bcb69",
+      "title": "",
+      "fullFile": "C:\\Users\\deast\\Work\\deastyjesica\\iconnet_deasty_se\\test\\home.js",
+      "file": "\\test\\home.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0de1521d-041f-41dc-bacd-012c7ca4ecb4",
+          "title": "ICONNET Website",
+          "fullFile": "C:\\Users\\deast\\Work\\deastyjesica\\iconnet_deasty_se\\test\\home.js",
+          "file": "\\test\\home.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"ICONNET Website\"",
+              "fullTitle": "ICONNET Website \"before all\" hook in \"ICONNET Website\"",
+              "timedOut": false,
+              "duration": 779,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let service = new ServiceBuilder(CHROME_DRIVER_PATH);\n        \n        let options = new Options();\n        options.addArguments('--disable-dev-shm-usage');\n        options.addArguments('--no-sandbox'); \n        \n        driver = await new Builder()\n            .forBrowser('chrome')\n            .setChromeService(service) \n            .setChromeOptions(options) \n            .build();\n            \n        await driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "0dc76f70-a44d-4cde-81ce-5bfa20447b81",
+              "parentUUID": "0de1521d-041f-41dc-bacd-012c7ca4ecb4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"ICONNET Website\"",
+              "fullTitle": "ICONNET Website \"after all\" hook in \"ICONNET Website\"",
+              "timedOut": false,
+              "duration": 86,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) { \n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "e7125282-ca79-477d-8257-f9474ed1dac6",
+              "parentUUID": "0de1521d-041f-41dc-bacd-012c7ca4ecb4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Berhasil masuk ke homepage",
+              "fullTitle": "ICONNET Website Berhasil masuk ke homepage",
+              "timedOut": false,
+              "duration": 29391,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(BASE_URL);\nconst logoElement = await driver.findElement(LOCATOR_LOGO);\nconst actualAltText = await logoElement.getAttribute('alt');\nassert.equal(actualAltText, EXPECTED_ALT_TEXT); \nawait driver.sleep(5000);",
+              "err": {
+                "message": "NoSuchElementError: no such element: Unable to locate element: {\"method\":\"css selector\",\"selector\":\"*[id=\"image-13-225\"]\"}\n  (Session info: chrome=141.0.7390.55)",
+                "estack": "NoSuchElementError: no such element: Unable to locate element: {\"method\":\"css selector\",\"selector\":\"*[id=\"image-13-225\"]\"}\n  (Session info: chrome=141.0.7390.55)\n    at Object.throwDecodedError (node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (node_modules\\selenium-webdriver\\lib\\http.js:524:13)\n    at Executor.execute (node_modules\\selenium-webdriver\\lib\\http.js:456:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Driver.execute (node_modules\\selenium-webdriver\\lib\\webdriver.js:745:17)\n    at async Context.<anonymous> (test\\home.js:47:29)",
+                "diff": null
+              },
+              "uuid": "e2bc9f36-4f34-4b83-abbf-be76b43edd28",
+              "parentUUID": "0de1521d-041f-41dc-bacd-012c7ca4ecb4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "User masuk ke Area Jabodetabek page",
+              "fullTitle": "ICONNET Website User masuk ke Area Jabodetabek page",
+              "timedOut": false,
+              "duration": 41602,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(BASE_URL);\nawait driver.wait(until.elementLocated(LOCATOR_JABODETABEK), 15000).click();\nawait driver.sleep(5000);\nawait driver.executeScript('window.scrollTo(0, document.body.scrollHeight);');\nawait driver.sleep(3000);",
+              "err": {
+                "message": "TimeoutError: Waiting for element to be located By(xpath, //a[contains(text(), \"Area Jabodetabek\")])\nWait timed out after 15121ms",
+                "estack": "TimeoutError: Waiting for element to be located By(xpath, //a[contains(text(), \"Area Jabodetabek\")])\nWait timed out after 15121ms\n    at C:\\Users\\deast\\Work\\deastyjesica\\iconnet_deasty_se\\node_modules\\selenium-webdriver\\lib\\webdriver.js:929:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)",
+                "diff": null
+              },
+              "uuid": "3bdbd811-e98e-4f43-b641-316f4798cf1f",
+              "parentUUID": "0de1521d-041f-41dc-bacd-012c7ca4ecb4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "User masuk ke Paket Iconnet page",
+              "fullTitle": "ICONNET Website User masuk ke Paket Iconnet page",
+              "timedOut": false,
+              "duration": 13655,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(BASE_URL);\nawait driver.wait(until.elementLocated(LOCATOR_PAKET_ICONNET), 15000).click();\n//await driver.executeScript('window.scrollTo(0, document.body.scrollHeight);');\nawait driver.sleep(3000);\n//Jawa & Bali\nconst jawaBaliElement = await driver.wait(until.elementLocated(LOCATOR_JAWA_BALI), 15000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", jawaBaliElement);\nawait driver.executeScript(\"arguments[0].click();\", jawaBaliElement);\nawait driver.sleep(3000);\n//Sumatera & Kalimantan\nconst smtKlmtnElement = await driver.wait(until.elementLocated(LOCATOR_SUMATERA_KALIMANTAN), 15000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", smtKlmtnElement);\nawait driver.executeScript(\"arguments[0].click();\", smtKlmtnElement);\nawait driver.sleep(3000);\n//Indonesia Timur\nconst IndonesiatimurElement = await driver.wait(until.elementLocated(LOCATOR_INDONESIA_TIMUR), 15000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", IndonesiatimurElement);\nawait driver.executeScript(\"arguments[0].click();\", IndonesiatimurElement);\nawait driver.sleep(3000);",
+              "err": {
+                "message": "NoSuchWindowError: no such window: target window already closed\nfrom unknown error: web view not found\n  (Session info: chrome=141.0.7390.55)",
+                "estack": "NoSuchWindowError: no such window: target window already closed\nfrom unknown error: web view not found\n  (Session info: chrome=141.0.7390.55)\n    at Object.throwDecodedError (node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (node_modules\\selenium-webdriver\\lib\\http.js:524:13)\n    at Executor.execute (node_modules\\selenium-webdriver\\lib\\http.js:456:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Driver.execute (node_modules\\selenium-webdriver\\lib\\webdriver.js:745:17)\n    at async Driver.findElements (node_modules\\selenium-webdriver\\lib\\webdriver.js:1073:17)",
+                "diff": null
+              },
+              "uuid": "821b6104-6949-479f-93b8-837194472df8",
+              "parentUUID": "0de1521d-041f-41dc-bacd-012c7ca4ecb4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "User Read FAQ: User dapat klik pertanyaan dan menampilkan jawaban",
+              "fullTitle": "ICONNET Website User Read FAQ: User dapat klik pertanyaan dan menampilkan jawaban",
+              "timedOut": false,
+              "duration": 1,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(30000);\nawait driver.get(BASE_URL);\nawait driver.executeScript('window.scrollTo(0, 1500)'); \n//faq1\nconst q1Element = await driver.wait(until.elementLocated(LOCATOR_FAQ_Q1), 10000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", q1Element);\nawait driver.executeScript(\"arguments[0].click();\", q1Element); \nawait driver.sleep(2000); \nawait driver.executeScript(\"arguments[0].click();\", q1Element); \nawait driver.sleep(1000);\n//faq 2\nconst q2Element = await driver.wait(until.elementLocated(LOCATOR_FAQ_Q2), 10000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", q2Element);\nawait driver.executeScript(\"arguments[0].click();\", q2Element); \nawait driver.sleep(2000); \nawait driver.executeScript(\"arguments[0].click();\", q2Element); \nawait driver.sleep(1000);\n//faq 3\nconst q3Element = await driver.wait(until.elementLocated(LOCATOR_FAQ_Q3), 10000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", q3Element);\nawait driver.executeScript(\"arguments[0].click();\", q3Element); \nawait driver.sleep(2000); \nawait driver.executeScript(\"arguments[0].click();\", q3Element); \nawait driver.sleep(1000);\n//faq 4\nconst q4Element = await driver.wait(until.elementLocated(LOCATOR_FAQ_Q4), 10000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", q4Element);\nawait driver.executeScript(\"arguments[0].click();\", q4Element); \nawait driver.sleep(2000); \nawait driver.executeScript(\"arguments[0].click();\", q4Element); \nawait driver.sleep(1000);\n//faq 5\nconst q5Element = await driver.wait(until.elementLocated(LOCATOR_FAQ_Q5), 10000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", q5Element);\nawait driver.executeScript(\"arguments[0].click();\", q5Element); \nawait driver.sleep(2000); \nawait driver.executeScript(\"arguments[0].click();\", q1Element); \nawait driver.sleep(1000);\n//faq 6\nconst q6Element = await driver.wait(until.elementLocated(LOCATOR_FAQ_Q6), 10000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", q6Element);\nawait driver.executeScript(\"arguments[0].click();\", q6Element); \nawait driver.sleep(2000); \nawait driver.executeScript(\"arguments[0].click();\", q6Element); \nawait driver.sleep(1000);\n//faq 7\nconst q7Element = await driver.wait(until.elementLocated(LOCATOR_FAQ_Q7), 10000);\nawait driver.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", q7Element);\nawait driver.executeScript(\"arguments[0].click();\", q7Element); \nawait driver.sleep(2000); \nawait driver.executeScript(\"arguments[0].click();\", q7Element); \nawait driver.sleep(1000);",
+              "err": {
+                "message": "NoSuchWindowError: no such window: target window already closed\nfrom unknown error: web view not found\n  (Session info: chrome=141.0.7390.55)",
+                "estack": "NoSuchWindowError: no such window: target window already closed\nfrom unknown error: web view not found\n  (Session info: chrome=141.0.7390.55)\n    at Object.throwDecodedError (node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (node_modules\\selenium-webdriver\\lib\\http.js:524:13)\n    at Executor.execute (node_modules\\selenium-webdriver\\lib\\http.js:456:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Driver.execute (node_modules\\selenium-webdriver\\lib\\webdriver.js:745:17)\n    at async Context.<anonymous> (test\\home.js:88:9)",
+                "diff": null
+              },
+              "uuid": "a2b134d3-eca8-4c8c-a96b-3bb3c59b9915",
+              "parentUUID": "0de1521d-041f-41dc-bacd-012c7ca4ecb4",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "e2bc9f36-4f34-4b83-abbf-be76b43edd28",
+            "3bdbd811-e98e-4f43-b641-316f4798cf1f",
+            "821b6104-6949-479f-93b8-837194472df8",
+            "a2b134d3-eca8-4c8c-a96b-3bb3c59b9915"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 84649,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 0
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 0
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.4"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "C:/Users/deast/Work/deastyjesica/iconnet_deasty_se/report_result"
+      },
+      "version": "6.3.0"
+    }
+  }
+}
